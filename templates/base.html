@@ -1,0 +1,890 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Movie Magic — Premium Cinema Ticket Booking{% endblock %}</title>
+    <style>
+        /* ================================================================
+           MOVIE MAGIC — PREMIUM DARK CINEMATIC THEME (BLACK & CRIMSON)
+           Pure HTML + Inline CSS Only | Zero JavaScript
+           ================================================================ */
+        *, *::before, *::after {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: "Inter", "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
+            background-color: #060608;
+            background-image:
+                radial-gradient(ellipse 80% 45% at 50% -5%, rgba(229, 9, 20, 0.16), transparent 70%),
+                radial-gradient(circle at 85% 20%, rgba(160, 12, 24, 0.08), transparent 45%);
+            color: #F5F5F7;
+            line-height: 1.6;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        img, svg {
+            display: block;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1220px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        main {
+            flex: 1;
+        }
+
+        /* ---------------- Header & Responsive Navbar ---------------- */
+        .site-header {
+            position: sticky;
+            top: 0;
+            z-index: 200;
+            background-color: rgba(8, 8, 11, 0.94);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(229, 9, 20, 0.28);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.55);
+        }
+
+        .nav-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            min-height: 74px;
+            position: relative;
+        }
+
+        .brand {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            flex-shrink: 0;
+        }
+
+        .brand-emblem {
+            width: 42px;
+            height: 42px;
+            border-radius: 10px;
+            background: linear-gradient(135deg, #FF1F2D 0%, #B20710 100%);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 6px 20px rgba(229, 9, 20, 0.42);
+            border: 1px solid rgba(255, 130, 138, 0.35);
+        }
+
+        .brand-words {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .brand-name {
+            font-size: 20px;
+            font-weight: 900;
+            letter-spacing: 0.8px;
+            text-transform: uppercase;
+            color: #FFFFFF;
+            line-height: 1.05;
+        }
+
+        .brand-name span {
+            color: #E50914;
+        }
+
+        .brand-tagline {
+            font-size: 10px;
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: #9A9AA8;
+            margin-top: 3px;
+        }
+
+        /* Pure CSS Mobile Nav Toggle */
+        .nav-toggle-input {
+            display: none;
+        }
+
+        .nav-toggle-label {
+            display: none;
+            align-items: center;
+            justify-content: center;
+            width: 42px;
+            height: 42px;
+            border-radius: 8px;
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            background: #14141B;
+            color: #FFFFFF;
+            cursor: pointer;
+        }
+
+        .nav-menu {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            flex: 1;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            margin-left: 14px;
+        }
+
+        .nav-link {
+            padding: 8px 14px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            color: #C4C4D0;
+            transition: color 0.2s ease, background-color 0.2s ease;
+        }
+
+        .nav-link:hover {
+            color: #FFFFFF;
+            background-color: rgba(255, 255, 255, 0.06);
+        }
+
+        .nav-link.active {
+            color: #FFFFFF;
+            background-color: rgba(229, 9, 20, 0.16);
+            box-shadow: inset 0 -2px 0 #E50914;
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .city-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 7px 12px;
+            border-radius: 999px;
+            background-color: #14141C;
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            font-size: 12.5px;
+            font-weight: 600;
+            color: #E2E2EC;
+            transition: border-color 0.2s ease;
+        }
+
+        .city-pill:hover {
+            border-color: rgba(229, 9, 20, 0.65);
+        }
+
+        .city-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background-color: #E50914;
+            box-shadow: 0 0 8px #E50914;
+        }
+
+        .user-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 7px 13px;
+            border-radius: 999px;
+            background-color: rgba(229, 9, 20, 0.14);
+            border: 1px solid rgba(229, 9, 20, 0.35);
+            font-size: 13px;
+            font-weight: 600;
+            color: #FFFFFF;
+        }
+
+        /* ---------------- Buttons & Shared UI Elements ---------------- */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 11px 20px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 700;
+            letter-spacing: 0.2px;
+            border: 1px solid transparent;
+            cursor: pointer;
+            transition: transform 0.18s ease, box-shadow 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+            text-align: center;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #F40A17 0%, #B80710 100%);
+            color: #FFFFFF;
+            box-shadow: 0 6px 20px rgba(229, 9, 20, 0.34);
+        }
+
+        .btn-primary:hover {
+            background: linear-gradient(135deg, #FF2432 0%, #CC0812 100%);
+            transform: translateY(-1px);
+            box-shadow: 0 10px 26px rgba(229, 9, 20, 0.45);
+        }
+
+        .btn-secondary {
+            background-color: #16161F;
+            color: #FFFFFF;
+            border-color: rgba(255, 255, 255, 0.16);
+        }
+
+        .btn-secondary:hover {
+            background-color: #1F1F2B;
+            border-color: rgba(229, 9, 20, 0.55);
+        }
+
+        .btn-ghost {
+            background-color: transparent;
+            color: #D4D4E0;
+            border-color: rgba(255, 255, 255, 0.14);
+        }
+
+        .btn-ghost:hover {
+            color: #FFFFFF;
+            border-color: #FFFFFF;
+        }
+
+        .btn-sm {
+            padding: 8px 14px;
+            font-size: 13px;
+        }
+
+        /* ---------------- Flash Alerts ---------------- */
+        .flash-wrap {
+            margin-top: 18px;
+        }
+
+        .flash-box {
+            padding: 13px 18px;
+            border-radius: 10px;
+            font-size: 14px;
+            font-weight: 500;
+            margin-bottom: 10px;
+            border: 1px solid transparent;
+        }
+
+        .flash-success {
+            background-color: rgba(16, 185, 129, 0.12);
+            border-color: rgba(16, 185, 129, 0.38);
+            color: #A7F3D0;
+        }
+
+        .flash-error {
+            background-color: rgba(229, 9, 20, 0.14);
+            border-color: rgba(229, 9, 20, 0.45);
+            color: #FECACA;
+        }
+
+        .flash-info {
+            background-color: rgba(255, 255, 255, 0.07);
+            border-color: rgba(255, 255, 255, 0.22);
+            color: #F4F4F8;
+        }
+
+        /* ---------------- Section Headers ---------------- */
+        .section {
+            padding: 46px 0;
+        }
+
+        .section-tight {
+            padding: 28px 0;
+        }
+
+        .section-head {
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-between;
+            gap: 16px;
+            flex-wrap: wrap;
+            margin-bottom: 24px;
+        }
+
+        .section-eyebrow {
+            display: inline-block;
+            font-size: 11px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: #E50914;
+            margin-bottom: 6px;
+        }
+
+        .section-title {
+            margin: 0;
+            font-size: 28px;
+            font-weight: 800;
+            letter-spacing: -0.4px;
+            color: #FFFFFF;
+            line-height: 1.2;
+        }
+
+        .section-subtitle {
+            margin: 6px 0 0 0;
+            font-size: 14.5px;
+            color: #9E9EAE;
+        }
+
+        .view-all-link {
+            font-size: 13.5px;
+            font-weight: 700;
+            color: #FF4D58;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 8px 14px;
+            border-radius: 8px;
+            border: 1px solid rgba(229, 9, 20, 0.3);
+            background: rgba(229, 9, 20, 0.08);
+            transition: background-color 0.2s ease, border-color 0.2s ease;
+        }
+
+        .view-all-link:hover {
+            background: rgba(229, 9, 20, 0.18);
+            border-color: rgba(229, 9, 20, 0.65);
+        }
+
+        /* ---------------- Movie Card & Poster Art ---------------- */
+        .movie-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 22px;
+        }
+
+        .movie-card {
+            background-color: #101016;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 14px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+        }
+
+        .movie-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(229, 9, 20, 0.55);
+            box-shadow: 0 18px 42px rgba(0, 0, 0, 0.65), 0 0 24px rgba(229, 9, 20, 0.14);
+        }
+
+        .poster-art {
+            position: relative;
+            aspect-ratio: 2 / 3;
+            padding: 14px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            overflow: hidden;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .poster-art::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg, rgba(6, 6, 8, 0.2) 0%, rgba(6, 6, 8, 0.05) 45%, rgba(6, 6, 8, 0.92) 100%);
+            pointer-events: none;
+        }
+
+        .theme-crimson-eclipse {
+            background: radial-gradient(circle at 68% 28%, rgba(255, 56, 66, 0.55), transparent 48%),
+                        radial-gradient(circle at 20% 80%, rgba(168, 12, 24, 0.45), transparent 55%),
+                        linear-gradient(155deg, #24070B 0%, #0E090D 52%, #07070A 100%);
+        }
+
+        .theme-ember-scarlet {
+            background: radial-gradient(circle at 50% 25%, rgba(229, 9, 20, 0.62), transparent 52%),
+                        radial-gradient(circle at 80% 78%, rgba(245, 130, 32, 0.26), transparent 48%),
+                        linear-gradient(160deg, #2B090C 0%, #14080B 56%, #080709 100%);
+        }
+
+        .theme-blood-moon {
+            background: radial-gradient(circle at 50% 34%, rgba(205, 18, 38, 0.55), transparent 42%),
+                        linear-gradient(170deg, #1F070E 0%, #0D0910 60%, #060608 100%);
+        }
+
+        .theme-noir-laser {
+            background: linear-gradient(135deg, rgba(229, 9, 20, 0.28) 0%, transparent 45%),
+                        radial-gradient(circle at 75% 30%, rgba(255, 34, 48, 0.35), transparent 50%),
+                        linear-gradient(165deg, #17171F 0%, #0C0C11 60%, #060608 100%);
+        }
+
+        .theme-velvet-rose {
+            background: radial-gradient(circle at 35% 30%, rgba(225, 29, 72, 0.48), transparent 52%),
+                        linear-gradient(160deg, #260A15 0%, #12080E 60%, #08060A 100%);
+        }
+
+        .theme-abyss-flare {
+            background: radial-gradient(circle at 50% 22%, rgba(239, 68, 68, 0.5), transparent 48%),
+                        linear-gradient(175deg, #161822 0%, #0D0E14 55%, #060608 100%);
+        }
+
+        .theme-neon-prism {
+            background: radial-gradient(circle at 72% 25%, rgba(244, 63, 94, 0.56), transparent 48%),
+                        radial-gradient(circle at 22% 55%, rgba(229, 9, 20, 0.35), transparent 50%),
+                        linear-gradient(150deg, #200914 0%, #0E0B14 58%, #070709 100%);
+        }
+
+        .theme-ruby-spark {
+            background: radial-gradient(circle at 50% 30%, rgba(229, 9, 20, 0.48), transparent 50%),
+                        linear-gradient(160deg, #270A10 0%, #120A0E 60%, #070709 100%);
+        }
+
+        .theme-cursed-vault {
+            background: radial-gradient(circle at 50% 40%, rgba(185, 28, 28, 0.52), transparent 46%),
+                        linear-gradient(170deg, #1B0909 0%, #0D0808 62%, #050507 100%);
+        }
+
+        .theme-sacred-flame {
+            background: radial-gradient(circle at 50% 32%, rgba(234, 88, 12, 0.42), transparent 46%),
+                        radial-gradient(circle at 50% 55%, rgba(229, 9, 20, 0.45), transparent 52%),
+                        linear-gradient(165deg, #260B09 0%, #120809 62%, #060608 100%);
+        }
+
+        .poster-top-bar {
+            position: relative;
+            z-index: 2;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+        }
+
+        .poster-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            padding: 4px 9px;
+            border-radius: 6px;
+            font-size: 10.5px;
+            font-weight: 800;
+            letter-spacing: 0.6px;
+            text-transform: uppercase;
+            background-color: rgba(6, 6, 8, 0.78);
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            color: #F4F4F8;
+        }
+
+        .poster-rating {
+            background-color: rgba(6, 6, 8, 0.85);
+            border-color: rgba(229, 9, 20, 0.45);
+            color: #FFFFFF;
+        }
+
+        .poster-rating .star {
+            color: #F5C518;
+        }
+
+        .poster-center-art {
+            position: relative;
+            z-index: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex: 1;
+            opacity: 0.85;
+        }
+
+        .poster-bottom-meta {
+            position: relative;
+            z-index: 2;
+        }
+
+        .poster-cert {
+            display: inline-block;
+            font-size: 10px;
+            font-weight: 800;
+            padding: 2px 6px;
+            border-radius: 4px;
+            background-color: rgba(229, 9, 20, 0.9);
+            color: #FFFFFF;
+            margin-bottom: 6px;
+            letter-spacing: 0.5px;
+        }
+
+        .poster-display-title {
+            margin: 0;
+            font-size: 19px;
+            font-weight: 900;
+            line-height: 1.15;
+            letter-spacing: -0.2px;
+            color: #FFFFFF;
+            text-shadow: 0 3px 14px rgba(0, 0, 0, 0.9);
+        }
+
+        .poster-sub-lang {
+            display: block;
+            margin-top: 4px;
+            font-size: 11.5px;
+            font-weight: 600;
+            color: #D2D2DE;
+        }
+
+        .movie-body {
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+            gap: 10px;
+        }
+
+        .genre-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .genre-tag {
+            font-size: 11px;
+            font-weight: 600;
+            padding: 3px 8px;
+            border-radius: 5px;
+            background-color: #191923;
+            color: #C9C9D6;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .movie-info-line {
+            font-size: 12.5px;
+            color: #9A9AA9;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+        }
+
+        .movie-card-actions {
+            margin-top: auto;
+            display: grid;
+            grid-template-columns: 1fr auto;
+            gap: 8px;
+            padding-top: 6px;
+        }
+
+        /* ---------------- Form Controls ---------------- */
+        .field-label {
+            display: block;
+            font-size: 12.5px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.7px;
+            color: #B6B6C6;
+            margin-bottom: 7px;
+        }
+
+        .input-control, .select-control {
+            width: 100%;
+            height: 46px;
+            padding: 0 14px;
+            border-radius: 8px;
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            background-color: #0B0B10;
+            color: #FFFFFF;
+            font-family: inherit;
+            font-size: 14px;
+            outline: none;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .input-control:focus, .select-control:focus {
+            border-color: #E50914;
+            box-shadow: 0 0 0 3px rgba(229, 9, 20, 0.2);
+        }
+
+        .input-control::placeholder {
+            color: #6B6B7C;
+        }
+
+        /* ---------------- Footer ---------------- */
+        .site-footer {
+            margin-top: 56px;
+            background-color: #040406;
+            border-top: 1px solid rgba(229, 9, 20, 0.25);
+            padding: 48px 0 28px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr 1fr 1fr;
+            gap: 32px;
+            margin-bottom: 34px;
+        }
+
+        .footer-title {
+            margin: 0 0 12px;
+            font-size: 14px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 1.2px;
+            color: #FFFFFF;
+        }
+
+        .footer-desc {
+            margin: 12px 0 0;
+            font-size: 13.5px;
+            color: #8F8FA0;
+            max-width: 320px;
+        }
+
+        .footer-links {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .footer-links a {
+            font-size: 13.5px;
+            color: #9F9FB0;
+            transition: color 0.18s ease;
+        }
+
+        .footer-links a:hover {
+            color: #FF3B47;
+        }
+
+        .footer-bottom {
+            padding-top: 22px;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px;
+            font-size: 12.5px;
+            color: #777788;
+        }
+
+        /* ---------------- Responsive Breakpoints ---------------- */
+        @media (max-width: 1060px) {
+            .movie-grid {
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+            }
+
+            .footer-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        @media (max-width: 880px) {
+            .nav-toggle-label {
+                display: inline-flex;
+            }
+
+            .nav-menu {
+                display: none;
+                position: absolute;
+                top: 74px;
+                left: 0;
+                right: 0;
+                background-color: #0D0D12;
+                border: 1px solid rgba(229, 9, 20, 0.3);
+                border-radius: 12px;
+                padding: 16px;
+                flex-direction: column;
+                align-items: stretch;
+                gap: 14px;
+                box-shadow: 0 20px 44px rgba(0, 0, 0, 0.85);
+            }
+
+            .nav-toggle-input:checked ~ .nav-menu {
+                display: flex;
+            }
+
+            .nav-links {
+                flex-direction: column;
+                align-items: stretch;
+                margin-left: 0;
+            }
+
+            .nav-actions {
+                flex-wrap: wrap;
+                padding-top: 10px;
+                border-top: 1px solid rgba(255, 255, 255, 0.08);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .movie-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 14px;
+            }
+
+            .section-title {
+                font-size: 23px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 0 16px;
+            }
+
+            .movie-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+    {% block extra_css %}{% endblock %}
+</head>
+<body>
+    <header class="site-header">
+        <div class="container">
+            <div class="nav-bar">
+                <a href="/" class="brand">
+                    <span class="brand-emblem" aria-hidden="true">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+                            <rect x="2" y="4" width="20" height="16" rx="3" stroke="#FFFFFF" stroke-width="2"/>
+                            <path d="M7 4V20M17 4V20M2 9H7M2 15H7M17 9H22M17 15H22" stroke="#FFFFFF" stroke-width="1.8"/>
+                            <polygon points="10.2,9 15.2,12 10.2,15" fill="#FFFFFF"/>
+                        </svg>
+                    </span>
+                    <span class="brand-words">
+                        <span class="brand-name">Movie <span>Magic</span></span>
+                        <span class="brand-tagline">Cinematic Ticket Booking</span>
+                    </span>
+                </a>
+
+                <input type="checkbox" id="nav-toggle" class="nav-toggle-input" aria-label="Toggle Menu">
+                <label for="nav-toggle" class="nav-toggle-label" aria-label="Open Navigation Menu">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                        <path d="M4 7H20M4 12H20M4 17H20" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round"/>
+                    </svg>
+                </label>
+
+                <div class="nav-menu">
+                    <nav class="nav-links" aria-label="Primary Navigation">
+                        <a href="/" class="nav-link {% if active_nav == 'home' %}active{% endif %}">Home</a>
+                        <a href="/movies" class="nav-link {% if active_nav == 'movies' %}active{% endif %}">Movies</a>
+                        <a href="/book" class="nav-link {% if active_nav == 'book' %}active{% endif %}">Book Tickets</a>
+                        <a href="/my-bookings" class="nav-link {% if active_nav == 'bookings' %}active{% endif %}">My Bookings</a>
+                        <a href="/profile" class="nav-link {% if active_nav == 'profile' %}active{% endif %}">Profile</a>
+                    </nav>
+
+                    <div class="nav-actions">
+                        <a href="/movies?city={{ selected_city }}" class="city-pill" title="Selected Indian City">
+                            <span class="city-dot"></span>
+                            <span>{{ selected_city }}</span>
+                        </a>
+
+                        {% if session.get('user_email') %}
+                            <a href="/profile" class="user-badge">{{ session.get('user_name', 'Member') }}</a>
+                            <a href="/logout" class="btn btn-ghost btn-sm">Logout</a>
+                        {% else %}
+                            <a href="/login" class="btn btn-secondary btn-sm">Login</a>
+                            <a href="/register" class="btn btn-primary btn-sm">Register</a>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                <div class="container flash-wrap" role="alert">
+                    {% for category, message in messages %}
+                        <div class="flash-box flash-{{ category }}">{{ message }}</div>
+                    {% endfor %}
+                </div>
+            {% endif %}
+        {% endwith %}
+
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <a href="/" class="brand">
+                        <span class="brand-emblem" aria-hidden="true">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                                <rect x="2" y="4" width="20" height="16" rx="3" stroke="#FFFFFF" stroke-width="2"/>
+                                <polygon points="10.2,9 15.2,12 10.2,15" fill="#FFFFFF"/>
+                            </svg>
+                        </span>
+                        <span class="brand-words">
+                            <span class="brand-name">Movie <span>Magic</span></span>
+                            <span class="brand-tagline">Cinema Across India</span>
+                        </span>
+                    </a>
+                    <p class="footer-desc">
+                        Premium movie discovery, Indian multiplex showtimes, and instant seat booking across 28+ cities—crafted with pure HTML and inline CSS.
+                    </p>
+                </div>
+
+                <div>
+                    <h3 class="footer-title">Explore</h3>
+                    <ul class="footer-links">
+                        <li><a href="/">Home</a></li>
+                        <li><a href="/movies">All Movies</a></li>
+                        <li><a href="/book">Book Tickets</a></li>
+                        <li><a href="/my-bookings">My Bookings</a></li>
+                        <li><a href="/profile">User Profile</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h3 class="footer-title">Top Genres</h3>
+                    <ul class="footer-links">
+                        <li><a href="/movies?genre=Action">Action</a></li>
+                        <li><a href="/movies?genre=Sci-Fi">Sci-Fi</a></li>
+                        <li><a href="/movies?genre=Thriller">Thriller</a></li>
+                        <li><a href="/movies?genre=Horror">Horror</a></li>
+                        <li><a href="/movies?genre=Romance">Romance</a></li>
+                        <li><a href="/movies?genre=Comedy">Comedy</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h3 class="footer-title">Indian Cities</h3>
+                    <ul class="footer-links">
+                        <li><a href="/movies?city=Hyderabad">Hyderabad</a></li>
+                        <li><a href="/movies?city=Mumbai">Mumbai</a></li>
+                        <li><a href="/movies?city=Bengaluru">Bengaluru</a></li>
+                        <li><a href="/movies?city=Delhi">Delhi</a></li>
+                        <li><a href="/movies?city=Chennai">Chennai</a></li>
+                        <li><a href="/movies?city=Kochi">Kochi</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <span>&copy; 2026 Movie Magic. All Rights Reserved.</span>
+                <span>HTML5 &amp; Inline CSS Only &bull; Zero JavaScript</span>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

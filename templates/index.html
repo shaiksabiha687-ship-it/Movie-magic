@@ -1,0 +1,548 @@
+{% extends "base.html" %}
+{% from "_macros.html" import poster_art, movie_card %}
+
+{% block title %}Movie Magic — Book Movie Tickets Across India{% endblock %}
+
+{% block extra_css %}
+<style>
+    /* ---------------- Pure CSS Hero Spotlight Switcher ---------------- */
+    .hero-section {
+        padding: 28px 0 18px;
+    }
+
+    .hero-shell {
+        position: relative;
+        border-radius: 18px;
+        border: 1px solid rgba(229, 9, 20, 0.34);
+        background: #0D0D12;
+        overflow: hidden;
+        box-shadow: 0 24px 64px rgba(0, 0, 0, 0.78), 0 0 40px rgba(229, 9, 20, 0.12);
+    }
+
+    .hero-radio {
+        display: none;
+    }
+
+    .hero-slides {
+        position: relative;
+    }
+
+    .hero-slide {
+        display: none;
+        grid-template-columns: 1.45fr 0.75fr;
+        align-items: center;
+        gap: 36px;
+        padding: 44px 44px 36px;
+        background:
+            radial-gradient(circle at 80% 35%, rgba(229, 9, 20, 0.25), transparent 55%),
+            radial-gradient(circle at 15% 85%, rgba(180, 12, 24, 0.16), transparent 50%),
+            linear-gradient(125deg, #09090D 0%, #12090D 55%, #09090D 100%);
+    }
+
+    #hero-1:checked ~ .hero-slides .hero-slide-1,
+    #hero-2:checked ~ .hero-slides .hero-slide-2,
+    #hero-3:checked ~ .hero-slides .hero-slide-3 {
+        display: grid;
+    }
+
+    .hero-rank-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 6px 13px;
+        border-radius: 999px;
+        background: rgba(229, 9, 20, 0.16);
+        border: 1px solid rgba(229, 9, 20, 0.48);
+        color: #FF5964;
+        font-size: 11.5px;
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        margin-bottom: 16px;
+    }
+
+    .hero-pulse {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background-color: #E50914;
+        box-shadow: 0 0 10px #E50914;
+    }
+
+    .hero-title {
+        margin: 0 0 10px;
+        font-size: 46px;
+        font-weight: 900;
+        line-height: 1.06;
+        letter-spacing: -1px;
+        color: #FFFFFF;
+    }
+
+    .hero-tagline {
+        margin: 0 0 16px;
+        font-size: 17px;
+        font-weight: 600;
+        color: #E5E5EF;
+    }
+
+    .hero-meta-row {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 18px;
+    }
+
+    .hero-chip {
+        padding: 5px 11px;
+        border-radius: 6px;
+        background: rgba(255, 255, 255, 0.06);
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        font-size: 12.5px;
+        font-weight: 600;
+        color: #D9D9E6;
+    }
+
+    .hero-chip-red {
+        background: rgba(229, 9, 20, 0.18);
+        border-color: rgba(229, 9, 20, 0.45);
+        color: #FFFFFF;
+    }
+
+    .hero-desc {
+        margin: 0 0 26px;
+        font-size: 15px;
+        color: #A4A4B6;
+        max-width: 600px;
+    }
+
+    .hero-cta-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+
+    .hero-poster-frame {
+        max-width: 265px;
+        width: 100%;
+        margin-left: auto;
+        border-radius: 14px;
+        overflow: hidden;
+        border: 1px solid rgba(229, 9, 20, 0.45);
+        box-shadow: 0 22px 52px rgba(0, 0, 0, 0.85), 0 0 32px rgba(229, 9, 20, 0.22);
+    }
+
+    .hero-switcher-bar {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        border-top: 1px solid rgba(255, 255, 255, 0.08);
+        background-color: #09090D;
+    }
+
+    .hero-tab {
+        padding: 14px 20px;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        border-right: 1px solid rgba(255, 255, 255, 0.07);
+        transition: background-color 0.2s ease;
+    }
+
+    .hero-tab:last-child {
+        border-right: none;
+    }
+
+    .hero-tab:hover {
+        background-color: rgba(255, 255, 255, 0.04);
+    }
+
+    .hero-tab-title {
+        display: block;
+        font-size: 13.5px;
+        font-weight: 700;
+        color: #D4D4E2;
+    }
+
+    .hero-tab-sub {
+        display: block;
+        font-size: 11.5px;
+        color: #828294;
+    }
+
+    .hero-tab-arrow {
+        font-size: 12px;
+        font-weight: 800;
+        color: #E50914;
+    }
+
+    #hero-1:checked ~ .hero-switcher-bar label[for="hero-1"],
+    #hero-2:checked ~ .hero-switcher-bar label[for="hero-2"],
+    #hero-3:checked ~ .hero-switcher-bar label[for="hero-3"] {
+        background: linear-gradient(180deg, rgba(229, 9, 20, 0.16), rgba(229, 9, 20, 0.04));
+        box-shadow: inset 0 3px 0 #E50914;
+    }
+
+    #hero-1:checked ~ .hero-switcher-bar label[for="hero-1"] .hero-tab-title,
+    #hero-2:checked ~ .hero-switcher-bar label[for="hero-2"] .hero-tab-title,
+    #hero-3:checked ~ .hero-switcher-bar label[for="hero-3"] .hero-tab-title {
+        color: #FFFFFF;
+    }
+
+    /* ---------------- Unified Search & Indian City Bar ---------------- */
+    .discovery-bar {
+        margin-top: 10px;
+        padding: 24px;
+        border-radius: 16px;
+        background-color: #101016;
+        border: 1px solid rgba(255, 255, 255, 0.09);
+        box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
+    }
+
+    .search-grid {
+        display: grid;
+        grid-template-columns: 1.5fr 1fr 1fr auto;
+        gap: 14px;
+        align-items: end;
+    }
+
+    .quick-cities {
+        margin-top: 16px;
+        padding-top: 16px;
+        border-top: 1px solid rgba(255, 255, 255, 0.07);
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .quick-label {
+        font-size: 12px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        color: #8E8EA0;
+        margin-right: 4px;
+    }
+
+    .quick-city-link {
+        padding: 5px 12px;
+        border-radius: 999px;
+        font-size: 12.5px;
+        font-weight: 600;
+        background-color: #171720;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        color: #CFCFE0;
+        transition: all 0.18s ease;
+    }
+
+    .quick-city-link:hover,
+    .quick-city-link.active {
+        background-color: rgba(229, 9, 20, 0.18);
+        border-color: #E50914;
+        color: #FFFFFF;
+    }
+
+    /* ---------------- Browse By Genre Grid (All 11 Genres) ---------------- */
+    .genre-strip {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+        gap: 12px;
+    }
+
+    .genre-card {
+        padding: 15px 16px;
+        border-radius: 12px;
+        background: linear-gradient(145deg, #13131B 0%, #0C0C11 100%);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        transition: transform 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .genre-card:hover {
+        transform: translateY(-2px);
+        border-color: #E50914;
+        background: linear-gradient(145deg, rgba(229, 9, 20, 0.18) 0%, #111118 100%);
+    }
+
+    .genre-name {
+        font-size: 14.5px;
+        font-weight: 700;
+        color: #FFFFFF;
+    }
+
+    .genre-arrow {
+        color: #E50914;
+        font-weight: 800;
+        font-size: 14px;
+    }
+
+    /* ---------------- Section Divider Band ---------------- */
+    .band-dark {
+        background-color: rgba(14, 14, 20, 0.65);
+        border-top: 1px solid rgba(255, 255, 255, 0.05);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    /* ---------------- Responsive Home ---------------- */
+    @media (max-width: 960px) {
+        .hero-slide {
+            grid-template-columns: 1fr;
+            padding: 28px 24px;
+        }
+
+        .hero-poster-frame {
+            display: none;
+        }
+
+        .hero-title {
+            font-size: 34px;
+        }
+
+        .search-grid {
+            grid-template-columns: 1fr 1fr;
+        }
+    }
+
+    @media (max-width: 640px) {
+        .hero-switcher-bar {
+            grid-template-columns: 1fr;
+        }
+
+        .hero-tab {
+            border-right: none;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+        }
+
+        .search-grid {
+            grid-template-columns: 1fr;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+    <!-- HERO SPOTLIGHT BANNER (Pure CSS Radio Switcher) -->
+    <section class="hero-section" aria-label="Featured Trending Movies">
+        <div class="container">
+            <div class="hero-shell">
+                <input type="radio" name="hero-spotlight" id="hero-1" class="hero-radio" checked>
+                <input type="radio" name="hero-spotlight" id="hero-2" class="hero-radio">
+                <input type="radio" name="hero-spotlight" id="hero-3" class="hero-radio">
+
+                <div class="hero-slides">
+                    {% for movie in hero_movies %}
+                        <div class="hero-slide hero-slide-{{ loop.index }}">
+                            <div>
+                                <span class="hero-rank-badge">
+                                    <span class="hero-pulse"></span>
+                                    {{ movie.hero_rank }}
+                                </span>
+                                <h1 class="hero-title">{{ movie.title }}</h1>
+                                <p class="hero-tagline">{{ movie.tagline }}</p>
+
+                                <div class="hero-meta-row">
+                                    <span class="hero-chip hero-chip-red">&#9733; {{ movie.rating }}/10 ({{ movie.votes }})</span>
+                                    <span class="hero-chip">{{ movie.genres | join(' / ') }}</span>
+                                    <span class="hero-chip">{{ movie.language }}</span>
+                                    <span class="hero-chip">{{ movie.duration }}</span>
+                                    <span class="hero-chip">{{ movie.format }}</span>
+                                </div>
+
+                                <p class="hero-desc">{{ movie.description }}</p>
+
+                                <div class="hero-cta-row">
+                                    <a href="/book?movie={{ movie.slug }}&city={{ selected_city }}" class="btn btn-primary">
+                                        Book Tickets in {{ selected_city }}
+                                    </a>
+                                    <a href="/movie/{{ movie.slug }}" class="btn btn-secondary">
+                                        View Movie Details
+                                    </a>
+                                </div>
+                            </div>
+
+                            <div class="hero-poster-frame">
+                                <a href="/movie/{{ movie.slug }}">
+                                    {{ poster_art(movie) }}
+                                </a>
+                            </div>
+                        </div>
+                    {% endfor %}
+                </div>
+
+                <div class="hero-switcher-bar" role="tablist" aria-label="Switch Trending Spotlight">
+                    {% for movie in hero_movies %}
+                        <label for="hero-{{ loop.index }}" class="hero-tab">
+                            <span>
+                                <span class="hero-tab-title">0{{ loop.index }}. {{ movie.title }}</span>
+                                <span class="hero-tab-sub">{{ movie.genres[:2] | join(' • ') }} &bull; &#9733; {{ movie.rating }}</span>
+                            </span>
+                            <span class="hero-tab-arrow">&#9654;</span>
+                        </label>
+                    {% endfor %}
+                </div>
+            </div>
+
+            <!-- SEARCH BY NAME, SELECT INDIAN CITY & GENRE BAR -->
+            <div class="discovery-bar" id="city-selector">
+                <form action="/movies" method="get" class="search-grid">
+                    <div>
+                        <label for="home-search" class="field-label">Search Movies</label>
+                        <input
+                            id="home-search"
+                            type="text"
+                            name="query"
+                            class="input-control"
+                            placeholder="Search by movie title, actor, or language..."
+                        >
+                    </div>
+
+                    <div>
+                        <label for="home-city" class="field-label">Select Indian City</label>
+                        <select id="home-city" name="city" class="select-control">
+                            {% for group in city_groups %}
+                                <optgroup label="{{ group.region }}">
+                                    {% for city in group.cities %}
+                                        <option value="{{ city }}" {% if city == selected_city %}selected{% endif %}>{{ city }}</option>
+                                    {% endfor %}
+                                </optgroup>
+                            {% endfor %}
+                        </select>
+                    </div>
+
+                    <div>
+                        <label for="home-genre" class="field-label">Genre</label>
+                        <select id="home-genre" name="genre" class="select-control">
+                            <option value="">All Genres</option>
+                            {% for g in all_genres %}
+                                <option value="{{ g }}">{{ g }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+
+                    <div>
+                        <button type="submit" class="btn btn-primary" style="height: 46px; width: 100%;">
+                            Search &amp; Filter
+                        </button>
+                    </div>
+                </form>
+
+                <div class="quick-cities">
+                    <span class="quick-label">Popular Cities:</span>
+                    {% for city in ["Mumbai", "Delhi", "Bengaluru", "Hyderabad", "Chennai", "Kolkata", "Pune", "Kochi", "Vijayawada"] %}
+                        <a href="/set-city?city={{ city }}&next=/" class="quick-city-link {% if city == selected_city %}active{% endif %}">
+                            {{ city }}
+                        </a>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- BROWSE BY GENRE (All 11 Genres) -->
+    <section class="section-tight" id="genres">
+        <div class="container">
+            <div class="section-head">
+                <div>
+                    <span class="section-eyebrow">Curated Moods</span>
+                    <h2 class="section-title">Browse Movies by Genre</h2>
+                    <p class="section-subtitle">Jump straight into your favorite cinema category across 11 genres.</p>
+                </div>
+                <a href="/movies" class="view-all-link">View Full Catalog &rarr;</a>
+            </div>
+
+            <div class="genre-strip">
+                {% for genre in all_genres %}
+                    <a href="/movies?genre={{ genre }}" class="genre-card">
+                        <span class="genre-name">{{ genre }}</span>
+                        <span class="genre-arrow">&rarr;</span>
+                    </a>
+                {% endfor %}
+            </div>
+        </div>
+    </section>
+
+    <!-- TRENDING NOW -->
+    <section class="section" id="trending-now">
+        <div class="container">
+            <div class="section-head">
+                <div>
+                    <span class="section-eyebrow">Hot At The Box Office</span>
+                    <h2 class="section-title">Trending Now</h2>
+                    <p class="section-subtitle">Most booked movies right now in {{ selected_city }} and across India.</p>
+                </div>
+                <a href="/movies?section=trending" class="view-all-link">All Trending &rarr;</a>
+            </div>
+
+            <div class="movie-grid">
+                {% for movie in trending_movies %}
+                    {{ movie_card(movie, selected_city) }}
+                {% endfor %}
+            </div>
+        </div>
+    </section>
+
+    <!-- NOW SHOWING -->
+    <section class="section band-dark" id="now-showing">
+        <div class="container">
+            <div class="section-head">
+                <div>
+                    <span class="section-eyebrow">In Theatres Today</span>
+                    <h2 class="section-title">Now Showing in {{ selected_city }}</h2>
+                    <p class="section-subtitle">Book IMAX, 4DX, and Dolby Atmos seats across top Indian multiplexes.</p>
+                </div>
+                <a href="/movies?section=now_showing" class="view-all-link">See All Shows &rarr;</a>
+            </div>
+
+            <div class="movie-grid">
+                {% for movie in now_showing_movies %}
+                    {{ movie_card(movie, selected_city) }}
+                {% endfor %}
+            </div>
+        </div>
+    </section>
+
+    <!-- COMING SOON -->
+    <section class="section" id="coming-soon">
+        <div class="container">
+            <div class="section-head">
+                <div>
+                    <span class="section-eyebrow">Upcoming Premieres</span>
+                    <h2 class="section-title">Coming Soon</h2>
+                    <p class="section-subtitle">Most anticipated upcoming releases—explore details and early bookings.</p>
+                </div>
+                <a href="/movies?section=coming_soon" class="view-all-link">All Upcoming &rarr;</a>
+            </div>
+
+            <div class="movie-grid">
+                {% for movie in coming_soon_movies %}
+                    {{ movie_card(movie, selected_city, is_coming_soon=True) }}
+                {% endfor %}
+            </div>
+        </div>
+    </section>
+
+    <!-- TOP RATED -->
+    <section class="section band-dark" id="top-rated">
+        <div class="container">
+            <div class="section-head">
+                <div>
+                    <span class="section-eyebrow">Critics &amp; Audience Acclaimed</span>
+                    <h2 class="section-title">Top Rated Cinema</h2>
+                    <p class="section-subtitle">Highest-rated stories celebrated for craft, spectacle, and emotion.</p>
+                </div>
+                <a href="/movies?section=top_rated" class="view-all-link">All Top Rated &rarr;</a>
+            </div>
+
+            <div class="movie-grid">
+                {% for movie in top_rated_movies %}
+                    {{ movie_card(movie, selected_city) }}
+                {% endfor %}
+            </div>
+        </div>
+    </section>
+{% endblock %}

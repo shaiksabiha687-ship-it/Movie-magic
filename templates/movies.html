@@ -1,0 +1,215 @@
+{% extends "base.html" %}
+{% from "_macros.html" import movie_card %}
+
+{% block title %}Browse &amp; Search Movies — Movie Magic{% endblock %}
+
+{% block extra_css %}
+<style>
+    .browse-header {
+        padding: 34px 0 22px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+        background: radial-gradient(circle at 20% 0%, rgba(229, 9, 20, 0.14), transparent 55%);
+    }
+
+    .filter-panel {
+        margin-top: 20px;
+        padding: 22px;
+        border-radius: 14px;
+        background-color: #101016;
+        border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .filter-grid {
+        display: grid;
+        grid-template-columns: 1.5fr 1fr 1fr 1fr 1fr auto;
+        gap: 12px;
+        align-items: end;
+    }
+
+    .pill-row {
+        margin-top: 16px;
+        padding-top: 16px;
+        border-top: 1px solid rgba(255, 255, 255, 0.07);
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        align-items: center;
+    }
+
+    .filter-pill {
+        padding: 6px 13px;
+        border-radius: 999px;
+        font-size: 12.5px;
+        font-weight: 600;
+        background-color: #171720;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        color: #C9C9D8;
+        transition: all 0.18s ease;
+    }
+
+    .filter-pill:hover,
+    .filter-pill.active {
+        background-color: rgba(229, 9, 20, 0.2);
+        border-color: #E50914;
+        color: #FFFFFF;
+    }
+
+    .results-bar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin: 28px 0 22px;
+    }
+
+    .results-count {
+        font-size: 15px;
+        font-weight: 600;
+        color: #C9C9D8;
+    }
+
+    .results-count strong {
+        color: #FFFFFF;
+    }
+
+    .empty-state {
+        padding: 56px 24px;
+        text-align: center;
+        border-radius: 16px;
+        background-color: #101016;
+        border: 1px dashed rgba(229, 9, 20, 0.4);
+    }
+
+    .empty-state h3 {
+        margin: 0 0 8px;
+        font-size: 22px;
+        color: #FFFFFF;
+    }
+
+    .empty-state p {
+        margin: 0 0 20px;
+        color: #9A9AAA;
+        font-size: 14.5px;
+    }
+
+    @media (max-width: 1020px) {
+        .filter-grid {
+            grid-template-columns: 1fr 1fr 1fr;
+        }
+    }
+
+    @media (max-width: 640px) {
+        .filter-grid {
+            grid-template-columns: 1fr;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+    <section class="browse-header">
+        <div class="container">
+            <span class="section-eyebrow">Cinema Explorer</span>
+            <h1 class="section-title">Movies in {{ selected_city }}</h1>
+            <p class="section-subtitle">Search by title, switch Indian cities, or filter by genre, language, and box-office status.</p>
+
+            <div class="filter-panel">
+                <form action="/movies" method="get" class="filter-grid">
+                    <div>
+                        <label for="f-query" class="field-label">Search Title</label>
+                        <input id="f-query" type="text" name="query" value="{{ query }}" class="input-control" placeholder="Movie name, language...">
+                    </div>
+
+                    <div>
+                        <label for="f-city" class="field-label">Indian City</label>
+                        <select id="f-city" name="city" class="select-control">
+                            {% for group in city_groups %}
+                                <optgroup label="{{ group.region }}">
+                                    {% for c in group.cities %}
+                                        <option value="{{ c }}" {% if c == selected_city %}selected{% endif %}>{{ c }}</option>
+                                    {% endfor %}
+                                </optgroup>
+                            {% endfor %}
+                        </select>
+                    </div>
+
+                    <div>
+                        <label for="f-genre" class="field-label">Genre</label>
+                        <select id="f-genre" name="genre" class="select-control">
+                            <option value="">All Genres</option>
+                            {% for g in all_genres %}
+                                <option value="{{ g }}" {% if g == active_genre %}selected{% endif %}>{{ g }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+
+                    <div>
+                        <label for="f-lang" class="field-label">Language</label>
+                        <select id="f-lang" name="language" class="select-control">
+                            <option value="">All Languages</option>
+                            {% for lang in languages %}
+                                <option value="{{ lang }}" {% if lang == active_language %}selected{% endif %}>{{ lang }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+
+                    <div>
+                        <label for="f-section" class="field-label">Category</label>
+                        <select id="f-section" name="section" class="select-control">
+                            <option value="">All Categories</option>
+                            <option value="trending" {% if active_section == 'trending' %}selected{% endif %}>Trending Now</option>
+                            <option value="now_showing" {% if active_section == 'now_showing' %}selected{% endif %}>Now Showing</option>
+                            <option value="coming_soon" {% if active_section == 'coming_soon' %}selected{% endif %}>Coming Soon</option>
+                            <option value="top_rated" {% if active_section == 'top_rated' %}selected{% endif %}>Top Rated</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <button type="submit" class="btn btn-primary" style="height: 46px; width: 100%;">Apply</button>
+                    </div>
+                </form>
+
+                <div class="pill-row">
+                    <a href="/movies" class="filter-pill {% if not active_genre %}active{% endif %}">All Genres</a>
+                    {% for g in all_genres %}
+                        <a href="/movies?genre={{ g }}&city={{ selected_city }}" class="filter-pill {% if active_genre == g %}active{% endif %}">
+                            {{ g }}
+                        </a>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-tight">
+        <div class="container">
+            <div class="results-bar">
+                <div class="results-count">
+                    Showing <strong>{{ movies | length }}</strong> movie{% if movies | length != 1 %}s{% endif %}
+                    {% if active_genre %} in <strong>{{ active_genre }}</strong>{% endif %}
+                    {% if active_language %} &bull; <strong>{{ active_language }}</strong>{% endif %}
+                    {% if query %} matching "<strong>{{ query }}</strong>"{% endif %}
+                </div>
+
+                {% if query or active_genre or active_language or active_section %}
+                    <a href="/movies" class="btn btn-secondary btn-sm">Clear All Filters</a>
+                {% endif %}
+            </div>
+
+            {% if movies %}
+                <div class="movie-grid">
+                    {% for movie in movies %}
+                        {{ movie_card(movie, selected_city, is_coming_soon=('coming_soon' in movie.sections and 'now_showing' not in movie.sections)) }}
+                    {% endfor %}
+                </div>
+            {% else %}
+                <div class="empty-state">
+                    <h3>No Matching Movies Found</h3>
+                    <p>Try clearing one of your active filters or explore our full catalog of blockbusters.</p>
+                    <a href="/movies" class="btn btn-primary">Reset Filters &amp; View All Movies</a>
+                </div>
+            {% endif %}
+        </div>
+    </section>
+{% endblock %}

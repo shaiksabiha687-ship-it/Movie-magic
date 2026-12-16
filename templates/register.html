@@ -1,0 +1,231 @@
+{% extends "base.html" %}
+
+{% block title %}Register — Movie Magic{% endblock %}
+
+{% block extra_css %}
+<style>
+    .auth-section {
+        padding: 44px 0 60px;
+    }
+
+    .register-grid {
+        display: grid;
+        grid-template-columns: 0.9fr 1.1fr;
+        gap: 34px;
+        align-items: start;
+    }
+
+    .perks-card {
+        padding: 28px;
+        border-radius: 16px;
+        background: radial-gradient(circle at top right, rgba(229, 9, 20, 0.2), transparent 60%), #101016;
+        border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .perks-card h1 {
+        margin: 0 0 10px;
+        font-size: 34px;
+        font-weight: 900;
+        line-height: 1.12;
+        color: #FFFFFF;
+    }
+
+    .perks-card h1 span {
+        color: #E50914;
+    }
+
+    .perk-list {
+        list-style: none;
+        padding: 0;
+        margin: 22px 0 0;
+        display: grid;
+        gap: 14px;
+    }
+
+    .perk-list li {
+        display: flex;
+        align-items: flex-start;
+        gap: 12px;
+        font-size: 14px;
+        color: #C9C9D8;
+    }
+
+    .perk-dot {
+        width: 22px;
+        height: 22px;
+        border-radius: 50%;
+        background-color: rgba(229, 9, 20, 0.2);
+        border: 1px solid rgba(229, 9, 20, 0.55);
+        color: #FF5964;
+        font-size: 12px;
+        font-weight: 800;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        margin-top: 2px;
+    }
+
+    .auth-card {
+        padding: 32px;
+        border-radius: 18px;
+        background: linear-gradient(160deg, #13131B 0%, #0B0B10 100%);
+        border: 1px solid rgba(229, 9, 20, 0.35);
+        box-shadow: 0 24px 60px rgba(0, 0, 0, 0.78);
+    }
+
+    .form-two-col {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 14px;
+    }
+
+    .form-stack {
+        display: grid;
+        gap: 16px;
+    }
+
+    .auth-footer-link {
+        margin-top: 18px;
+        text-align: center;
+        font-size: 13.5px;
+        color: #9E9EAE;
+    }
+
+    .auth-footer-link a {
+        color: #FF4D58;
+        font-weight: 700;
+    }
+
+    @media (max-width: 880px) {
+        .register-grid {
+            grid-template-columns: 1fr;
+        }
+    }
+
+    @media (max-width: 540px) {
+        .form-two-col {
+            grid-template-columns: 1fr;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+    <section class="auth-section">
+        <div class="container">
+            <div class="register-grid">
+                <div class="perks-card">
+                    <span class="section-eyebrow">Join Movie Magic</span>
+                    <h1>Your Front-Row Pass to <span>Indian Cinema</span></h1>
+                    <p style="color: #A2A2B4; font-size: 14.5px; margin: 0;">
+                        Create your free Movie Magic account for faster booking across Mumbai, Hyderabad, Bengaluru, Delhi, Chennai, and 20+ more cities.
+                    </p>
+
+                    <ul class="perk-list">
+                        <li><span class="perk-dot">&#10003;</span><span>Instant digital M-Tickets saved directly in My Bookings.</span></li>
+                        <li><span class="perk-dot">&#10003;</span><span>Personalized city &amp; genre recommendations across 11 genres.</span></li>
+                        <li><span class="perk-dot">&#10003;</span><span>Quick seat selection across IMAX, 4DX, and Dolby Atmos screens.</span></li>
+                    </ul>
+                </div>
+
+                <div class="auth-card">
+                    <h2 style="margin: 0 0 6px; font-size: 24px; color: #FFFFFF;">Create Account</h2>
+                    <p style="margin: 0 0 22px; font-size: 13.5px; color: #9A9AAC;">Fill in your details below to get started.</p>
+
+                    <form action="/register" method="post" class="form-stack">
+                        <div>
+                            <label for="reg-name" class="field-label">Full Name</label>
+                            <input
+                                id="reg-name"
+                                type="text"
+                                name="full_name"
+                                value="{{ form_data.get('full_name', '') }}"
+                                class="input-control"
+                                placeholder="e.g., Ananya Reddy"
+                                required
+                            >
+                        </div>
+
+                        <div class="form-two-col">
+                            <div>
+                                <label for="reg-email" class="field-label">Email Address</label>
+                                <input
+                                    id="reg-email"
+                                    type="email"
+                                    name="email"
+                                    value="{{ form_data.get('email', '') }}"
+                                    class="input-control"
+                                    placeholder="you@example.com"
+                                    required
+                                >
+                            </div>
+
+                            <div>
+                                <label for="reg-phone" class="field-label">Mobile Number</label>
+                                <input
+                                    id="reg-phone"
+                                    type="tel"
+                                    name="phone"
+                                    value="{{ form_data.get('phone', '') }}"
+                                    class="input-control"
+                                    placeholder="+91 98765 43210"
+                                >
+                            </div>
+                        </div>
+
+                        <div>
+                            <label for="reg-city" class="field-label">Preferred Indian City</label>
+                            <select id="reg-city" name="city" class="select-control">
+                                {% set chosen_city = form_data.get('city', selected_city) %}
+                                {% for group in city_groups %}
+                                    <optgroup label="{{ group.region }}">
+                                        {% for c in group.cities %}
+                                            <option value="{{ c }}" {% if c == chosen_city %}selected{% endif %}>{{ c }}</option>
+                                        {% endfor %}
+                                    </optgroup>
+                                {% endfor %}
+                            </select>
+                        </div>
+
+                        <div class="form-two-col">
+                            <div>
+                                <label for="reg-pass" class="field-label">Password (Min 8 chars)</label>
+                                <input
+                                    id="reg-pass"
+                                    type="password"
+                                    name="password"
+                                    class="input-control"
+                                    placeholder="Create password"
+                                    minlength="8"
+                                    required
+                                >
+                            </div>
+
+                            <div>
+                                <label for="reg-confirm" class="field-label">Confirm Password</label>
+                                <input
+                                    id="reg-confirm"
+                                    type="password"
+                                    name="confirm_password"
+                                    class="input-control"
+                                    placeholder="Re-enter password"
+                                    minlength="8"
+                                    required
+                                >
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary" style="width: 100%; height: 48px; margin-top: 4px;">
+                            Create Movie Magic Account
+                        </button>
+                    </form>
+
+                    <div class="auth-footer-link">
+                        Already have an account? <a href="/login">Sign in here</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+{% endblock %}

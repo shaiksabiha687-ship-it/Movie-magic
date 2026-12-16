@@ -1,0 +1,173 @@
+{% extends "base.html" %}
+
+{% block title %}Login — Movie Magic{% endblock %}
+
+{% block extra_css %}
+<style>
+    .auth-section {
+        padding: 52px 0 64px;
+        display: flex;
+        align-items: center;
+    }
+
+    .auth-grid {
+        display: grid;
+        grid-template-columns: 1fr 440px;
+        gap: 36px;
+        align-items: center;
+    }
+
+    .auth-pitch h1 {
+        margin: 0 0 12px;
+        font-size: 40px;
+        font-weight: 900;
+        line-height: 1.1;
+        letter-spacing: -0.7px;
+        color: #FFFFFF;
+    }
+
+    .auth-pitch h1 span {
+        color: #E50914;
+    }
+
+    .auth-pitch p {
+        margin: 0 0 24px;
+        font-size: 15.5px;
+        color: #A4A4B6;
+        max-width: 500px;
+    }
+
+    .demo-box {
+        padding: 16px 18px;
+        border-radius: 12px;
+        background-color: rgba(229, 9, 20, 0.1);
+        border: 1px solid rgba(229, 9, 20, 0.35);
+        font-size: 13.5px;
+        color: #E8E8F2;
+        max-width: 460px;
+    }
+
+    .demo-box strong {
+        color: #FF5964;
+    }
+
+    .auth-card {
+        padding: 32px;
+        border-radius: 18px;
+        background: linear-gradient(160deg, #13131B 0%, #0B0B10 100%);
+        border: 1px solid rgba(229, 9, 20, 0.35);
+        box-shadow: 0 24px 60px rgba(0, 0, 0, 0.78);
+    }
+
+    .auth-card h2 {
+        margin: 0 0 6px;
+        font-size: 24px;
+        font-weight: 800;
+        color: #FFFFFF;
+    }
+
+    .auth-sub {
+        margin: 0 0 22px;
+        font-size: 13.5px;
+        color: #9A9AAC;
+    }
+
+    .form-stack {
+        display: grid;
+        gap: 16px;
+    }
+
+    .auth-footer-link {
+        margin-top: 18px;
+        text-align: center;
+        font-size: 13.5px;
+        color: #9E9EAE;
+    }
+
+    .auth-footer-link a {
+        color: #FF4D58;
+        font-weight: 700;
+    }
+
+    .auth-footer-link a:hover {
+        text-decoration: underline;
+    }
+
+    @media (max-width: 880px) {
+        .auth-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .auth-pitch h1 {
+            font-size: 32px;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+    <section class="auth-section">
+        <div class="container">
+            <div class="auth-grid">
+                <div class="auth-pitch">
+                    <span class="section-eyebrow">Member Access</span>
+                    <h1>Welcome Back to <span>Movie Magic</span></h1>
+                    <p>
+                        Sign in to manage your digital cinema passes, save your favorite Indian city and genres, and breeze through checkout in seconds.
+                    </p>
+
+                    <div class="demo-box">
+                        <div style="font-weight: 800; margin-bottom: 6px; color: #FFFFFF;">Quick Demo Account</div>
+                        <div>Email: <strong>demo@moviemagic.in</strong></div>
+                        <div>Password: <strong>MovieMagic@123</strong></div>
+                    </div>
+                </div>
+
+                <div class="auth-card">
+                    <h2>Sign In</h2>
+                    <p class="auth-sub">Enter your email and password to continue.</p>
+
+                    <form action="/login" method="post" class="form-stack">
+                        <div>
+                            <label for="login-email" class="field-label">Email Address</label>
+                            <input
+                                id="login-email"
+                                type="email"
+                                name="email"
+                                value="{{ email }}"
+                                class="input-control"
+                                placeholder="you@example.com"
+                                required
+                            >
+                        </div>
+
+                        <div>
+                            <label for="login-password" class="field-label">Password</label>
+                            <input
+                                id="login-password"
+                                type="password"
+                                name="password"
+                                class="input-control"
+                                placeholder="Enter your password"
+                                required
+                            >
+                        </div>
+
+                        <label style="display: inline-flex; align-items: center; gap: 8px; font-size: 13px; color: #B4B4C4; cursor: pointer;">
+                            <input type="checkbox" name="remember" checked style="accent-color: #E50914;">
+                            Keep me signed in on this device
+                        </label>
+
+                        <button type="submit" class="btn btn-primary" style="width: 100%; height: 48px;">
+                            Sign In to Movie Magic
+                        </button>
+                    </form>
+
+                    <div class="auth-footer-link">
+                        New to Movie Magic? <a href="/register">Create a free account</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+{% endblock %}

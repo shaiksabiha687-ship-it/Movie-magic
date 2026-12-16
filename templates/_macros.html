@@ -1,0 +1,113 @@
+{% macro motif_svg(motif) %}
+    {% if motif == 'chakra' %}
+        <svg width="86" height="86" viewBox="0 0 100 100" fill="none" aria-hidden="true">
+            <circle cx="50" cy="50" r="36" stroke="rgba(255,255,255,0.28)" stroke-width="2"/>
+            <circle cx="50" cy="50" r="22" stroke="rgba(229,9,20,0.85)" stroke-width="2.5"/>
+            <path d="M50 8V92M8 50H92M20 20L80 80M80 20L20 80" stroke="rgba(255,255,255,0.22)" stroke-width="1.6"/>
+            <circle cx="50" cy="50" r="7" fill="#E50914"/>
+        </svg>
+    {% elif motif == 'crown' %}
+        <svg width="86" height="86" viewBox="0 0 100 100" fill="none" aria-hidden="true">
+            <path d="M18 70L24 32L42 50L50 24L58 50L76 32L82 70H18Z" stroke="rgba(255,255,255,0.38)" stroke-width="2.2" fill="rgba(229,9,20,0.24)"/>
+            <rect x="18" y="74" width="64" height="6" rx="3" fill="rgba(229,9,20,0.85)"/>
+        </svg>
+    {% elif motif == 'lantern' %}
+        <svg width="86" height="86" viewBox="0 0 100 100" fill="none" aria-hidden="true">
+            <path d="M36 22H64L70 36V70L58 82H42L30 70V36L36 22Z" stroke="rgba(255,255,255,0.34)" stroke-width="2.2" fill="rgba(229,9,20,0.18)"/>
+            <circle cx="50" cy="52" r="11" fill="rgba(229,9,20,0.85)"/>
+            <circle cx="50" cy="52" r="19" stroke="rgba(255,100,110,0.35)" stroke-width="1.5" stroke-dasharray="4 4"/>
+        </svg>
+    {% elif motif == 'crosshair' %}
+        <svg width="86" height="86" viewBox="0 0 100 100" fill="none" aria-hidden="true">
+            <circle cx="50" cy="50" r="32" stroke="rgba(255,255,255,0.26)" stroke-width="2"/>
+            <circle cx="50" cy="50" r="16" stroke="#E50914" stroke-width="2.4"/>
+            <path d="M50 10V28M50 72V90M10 50H28M72 50H90" stroke="rgba(255,255,255,0.5)" stroke-width="2.2"/>
+            <circle cx="50" cy="50" r="4" fill="#FFFFFF"/>
+        </svg>
+    {% elif motif == 'letter' %}
+        <svg width="86" height="86" viewBox="0 0 100 100" fill="none" aria-hidden="true">
+            <rect x="16" y="28" width="68" height="44" rx="6" stroke="rgba(255,255,255,0.35)" stroke-width="2.2" fill="rgba(229,9,20,0.16)"/>
+            <path d="M18 30L50 55L82 30" stroke="rgba(255,255,255,0.45)" stroke-width="2.2"/>
+            <circle cx="50" cy="55" r="7" fill="#E50914"/>
+        </svg>
+    {% elif motif == 'cavern' %}
+        <svg width="86" height="86" viewBox="0 0 100 100" fill="none" aria-hidden="true">
+            <path d="M12 80L38 28L54 54L68 34L88 80H12Z" stroke="rgba(255,255,255,0.34)" stroke-width="2.2" fill="rgba(229,9,20,0.16)"/>
+            <path d="M50 14V44" stroke="#E50914" stroke-width="3" stroke-linecap="round"/>
+            <circle cx="50" cy="14" r="4" fill="#FFFFFF"/>
+        </svg>
+    {% elif motif == 'prism' %}
+        <svg width="86" height="86" viewBox="0 0 100 100" fill="none" aria-hidden="true">
+            <polygon points="50,14 84,74 16,74" stroke="rgba(255,255,255,0.38)" stroke-width="2.2" fill="rgba(229,9,20,0.2)"/>
+            <polygon points="50,28 70,66 30,66" stroke="#E50914" stroke-width="2"/>
+            <circle cx="50" cy="52" r="5" fill="#FFFFFF"/>
+        </svg>
+    {% elif motif == 'heart' %}
+        <svg width="86" height="86" viewBox="0 0 100 100" fill="none" aria-hidden="true">
+            <path d="M50 78C50 78 20 58 20 37C20 26 28 19 37 19C43 19 48 23 50 28C52 23 57 19 63 19C72 19 80 26 80 37C80 58 50 78 50 78Z" stroke="rgba(255,255,255,0.38)" stroke-width="2.2" fill="rgba(229,9,20,0.28)"/>
+        </svg>
+    {% elif motif == 'vault' %}
+        <svg width="86" height="86" viewBox="0 0 100 100" fill="none" aria-hidden="true">
+            <circle cx="50" cy="50" r="32" stroke="rgba(255,255,255,0.3)" stroke-width="2.2" fill="rgba(229,9,20,0.14)"/>
+            <circle cx="50" cy="50" r="14" stroke="#E50914" stroke-width="2.4"/>
+            <path d="M50 18V36M50 64V82M18 50H36M64 50H82" stroke="rgba(255,255,255,0.32)" stroke-width="2"/>
+        </svg>
+    {% elif motif == 'flame' %}
+        <svg width="86" height="86" viewBox="0 0 100 100" fill="none" aria-hidden="true">
+            <path d="M52 14C52 14 74 34 74 56C74 71 63 82 50 82C37 82 26 71 26 56C26 42 36 31 44 24C44 34 50 38 50 38C50 38 48 24 52 14Z" stroke="rgba(255,255,255,0.38)" stroke-width="2.2" fill="rgba(229,9,20,0.28)"/>
+        </svg>
+    {% else %}
+        <svg width="86" height="86" viewBox="0 0 100 100" fill="none" aria-hidden="true">
+            <circle cx="50" cy="46" r="28" fill="rgba(229,9,20,0.25)" stroke="rgba(255,255,255,0.34)" stroke-width="2"/>
+            <circle cx="58" cy="42" r="22" fill="#0A0A0F"/>
+            <path d="M14 80H86" stroke="rgba(229,9,20,0.85)" stroke-width="2.5"/>
+        </svg>
+    {% endif %}
+{% endmacro %}
+
+{% macro poster_art(movie) %}
+    <div class="poster-art {{ movie.poster_theme }}">
+        <div class="poster-top-bar">
+            <span class="poster-pill">{{ movie.format.split('/')[0].strip() }}</span>
+            <span class="poster-pill poster-rating"><span class="star">&#9733;</span> {{ movie.rating }}/10</span>
+        </div>
+
+        <div class="poster-center-art">
+            {{ motif_svg(movie.motif) }}
+        </div>
+
+        <div class="poster-bottom-meta">
+            <span class="poster-cert">{{ movie.certificate }}</span>
+            <h3 class="poster-display-title">{{ movie.title }}</h3>
+            <span class="poster-sub-lang">{{ movie.language }}</span>
+        </div>
+    </div>
+{% endmacro %}
+
+{% macro movie_card(movie, selected_city, is_coming_soon=False) %}
+    <article class="movie-card">
+        <a href="/movie/{{ movie.slug }}" aria-label="View details for {{ movie.title }}">
+            {{ poster_art(movie) }}
+        </a>
+        <div class="movie-body">
+            <div class="genre-tags">
+                {% for g in movie.genres[:3] %}
+                    <a href="/movies?genre={{ g }}" class="genre-tag">{{ g }}</a>
+                {% endfor %}
+            </div>
+            <div class="movie-info-line">
+                <span>{{ movie.duration }}</span>
+                <span>{{ movie.release_date }}</span>
+            </div>
+            <div class="movie-card-actions">
+                {% if is_coming_soon %}
+                    <a href="/movie/{{ movie.slug }}" class="btn btn-primary btn-sm">View Details</a>
+                    <a href="/book?movie={{ movie.slug }}&city={{ selected_city }}" class="btn btn-secondary btn-sm">Pre-Book</a>
+                {% else %}
+                    <a href="/book?movie={{ movie.slug }}&city={{ selected_city }}" class="btn btn-primary btn-sm">Book Tickets</a>
+                    <a href="/movie/{{ movie.slug }}" class="btn btn-secondary btn-sm">Details</a>
+                {% endif %}
+            </div>
+        </div>
+    </article>
+{% endmacro %}

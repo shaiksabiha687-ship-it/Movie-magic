@@ -1,0 +1,342 @@
+{% extends "base.html" %}
+{% from "_macros.html" import poster_art, movie_card %}
+
+{% block title %}{{ movie.title }} — Movie Details | Movie Magic{% endblock %}
+
+{% block extra_css %}
+<style>
+    .backdrop-hero {
+        position: relative;
+        padding: 48px 0 44px;
+        border-bottom: 1px solid rgba(229, 9, 20, 0.28);
+        background:
+            radial-gradient(circle at 78% 22%, rgba(229, 9, 20, 0.28), transparent 52%),
+            radial-gradient(circle at 18% 82%, rgba(160, 10, 22, 0.2), transparent 50%),
+            linear-gradient(125deg, #09090D 0%, #150A0E 54%, #070709 100%);
+        overflow: hidden;
+    }
+
+    .breadcrumb {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 13px;
+        color: #9A9AAC;
+        margin-bottom: 24px;
+    }
+
+    .breadcrumb a:hover {
+        color: #FF4D58;
+    }
+
+    .details-layout {
+        display: grid;
+        grid-template-columns: 290px 1fr;
+        gap: 36px;
+        align-items: start;
+    }
+
+    .details-poster-box {
+        border-radius: 16px;
+        overflow: hidden;
+        border: 1px solid rgba(229, 9, 20, 0.45);
+        box-shadow: 0 26px 56px rgba(0, 0, 0, 0.85), 0 0 34px rgba(229, 9, 20, 0.2);
+    }
+
+    .details-title {
+        margin: 0 0 8px;
+        font-size: 42px;
+        font-weight: 900;
+        letter-spacing: -0.8px;
+        line-height: 1.08;
+        color: #FFFFFF;
+    }
+
+    .details-tagline {
+        margin: 0 0 20px;
+        font-size: 16.5px;
+        font-weight: 500;
+        color: #D2D2DF;
+    }
+
+    .spec-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 12px;
+        margin-bottom: 22px;
+    }
+
+    .spec-card {
+        padding: 13px 15px;
+        border-radius: 10px;
+        background-color: rgba(16, 16, 22, 0.85);
+        border: 1px solid rgba(255, 255, 255, 0.09);
+    }
+
+    .spec-label {
+        display: block;
+        font-size: 11px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.9px;
+        color: #8E8EA0;
+        margin-bottom: 4px;
+    }
+
+    .spec-value {
+        font-size: 14.5px;
+        font-weight: 700;
+        color: #FFFFFF;
+    }
+
+    .spec-rating {
+        color: #F5C518;
+    }
+
+    .details-desc-box {
+        padding: 20px;
+        border-radius: 12px;
+        background-color: rgba(16, 16, 22, 0.82);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        margin-bottom: 22px;
+    }
+
+    .details-desc-box h2 {
+        margin: 0 0 8px;
+        font-size: 15px;
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        color: #FF4D58;
+    }
+
+    .details-desc-box p {
+        margin: 0;
+        font-size: 15px;
+        color: #CECEDD;
+        line-height: 1.7;
+    }
+
+    .crew-line {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 20px;
+        font-size: 13.5px;
+        color: #A5A5B7;
+        margin-bottom: 24px;
+    }
+
+    .crew-line strong {
+        color: #FFFFFF;
+    }
+
+    .details-cta-bar {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+
+    .showtimes-preview {
+        margin-top: 34px;
+    }
+
+    .theatre-list {
+        display: grid;
+        gap: 14px;
+    }
+
+    .theatre-row {
+        padding: 18px 20px;
+        border-radius: 12px;
+        background-color: #101016;
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 16px;
+    }
+
+    .theatre-name {
+        margin: 0;
+        font-size: 16px;
+        font-weight: 700;
+        color: #FFFFFF;
+    }
+
+    .theatre-sub {
+        font-size: 13px;
+        color: #8E8EA0;
+        margin-top: 3px;
+    }
+
+    .showtime-links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+    .showtime-btn {
+        padding: 8px 14px;
+        border-radius: 8px;
+        border: 1px solid rgba(229, 9, 20, 0.42);
+        background-color: rgba(229, 9, 20, 0.08);
+        color: #FFFFFF;
+        font-size: 13px;
+        font-weight: 700;
+        transition: all 0.18s ease;
+    }
+
+    .showtime-btn:hover {
+        background-color: #E50914;
+        border-color: #E50914;
+    }
+
+    @media (max-width: 880px) {
+        .details-layout {
+            grid-template-columns: 1fr;
+        }
+
+        .details-poster-box {
+            max-width: 260px;
+        }
+
+        .details-title {
+            font-size: 32px;
+        }
+
+        .spec-grid {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+    <section class="backdrop-hero">
+        <div class="container">
+            <nav class="breadcrumb" aria-label="Breadcrumb">
+                <a href="/">Home</a>
+                <span>/</span>
+                <a href="/movies">Movies</a>
+                <span>/</span>
+                <span style="color: #FFFFFF;">{{ movie.title }}</span>
+            </nav>
+
+            <div class="details-layout">
+                <div class="details-poster-box">
+                    {{ poster_art(movie) }}
+                </div>
+
+                <div>
+                    <div class="genre-tags" style="margin-bottom: 14px;">
+                        {% for g in movie.genres %}
+                            <a href="/movies?genre={{ g }}" class="genre-tag" style="border-color: rgba(229,9,20,0.4); color: #FFFFFF;">{{ g }}</a>
+                        {% endfor %}
+                        <span class="genre-tag">{{ movie.format }}</span>
+                    </div>
+
+                    <h1 class="details-title">{{ movie.title }}</h1>
+                    <p class="details-tagline">{{ movie.tagline }}</p>
+
+                    <div class="spec-grid">
+                        <div class="spec-card">
+                            <span class="spec-label">Rating</span>
+                            <span class="spec-value"><span class="spec-rating">&#9733;</span> {{ movie.rating }}/10 ({{ movie.votes }})</span>
+                        </div>
+                        <div class="spec-card">
+                            <span class="spec-label">Language</span>
+                            <span class="spec-value">{{ movie.language }}</span>
+                        </div>
+                        <div class="spec-card">
+                            <span class="spec-label">Duration</span>
+                            <span class="spec-value">{{ movie.duration }}</span>
+                        </div>
+                        <div class="spec-card">
+                            <span class="spec-label">Genre</span>
+                            <span class="spec-value">{{ movie.genres | join(', ') }}</span>
+                        </div>
+                        <div class="spec-card">
+                            <span class="spec-label">Release Date</span>
+                            <span class="spec-value">{{ movie.release_date }}</span>
+                        </div>
+                        <div class="spec-card">
+                            <span class="spec-label">Certification</span>
+                            <span class="spec-value">{{ movie.certificate }} &bull; {{ movie.format.split('/')[0].strip() }}</span>
+                        </div>
+                    </div>
+
+                    <div class="details-desc-box">
+                        <h2>Synopsis</h2>
+                        <p>{{ movie.description }}</p>
+                    </div>
+
+                    <div class="crew-line">
+                        <span><strong>Director:</strong> {{ movie.director }}</span>
+                        <span><strong>Starring:</strong> {{ movie.cast }}</span>
+                    </div>
+
+                    <div class="details-cta-bar">
+                        <a href="/book?movie={{ movie.slug }}&city={{ selected_city }}" class="btn btn-primary">
+                            Book Tickets in {{ selected_city }}
+                        </a>
+                        <a href="/movies?genre={{ movie.genres[0] }}" class="btn btn-secondary">
+                            More {{ movie.genres[0] }} Movies
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-tight showtimes-preview">
+        <div class="container">
+            <div class="section-head">
+                <div>
+                    <span class="section-eyebrow">Quick Showtime Jump</span>
+                    <h2 class="section-title">Theatres Showing in {{ selected_city }}</h2>
+                    <p class="section-subtitle">Click any showtime below to jump straight into seat selection.</p>
+                </div>
+                <a href="/book?movie={{ movie.slug }}&city={{ selected_city }}" class="view-all-link">Change City &amp; Book &rarr;</a>
+            </div>
+
+            <div class="theatre-list">
+                {% for t in theatres %}
+                    <div class="theatre-row">
+                        <div>
+                            <h3 class="theatre-name">{{ t.name }}</h3>
+                            <div class="theatre-sub">{{ t.area }}, {{ selected_city }} &bull; {{ t.screen }}</div>
+                        </div>
+                        <div class="showtime-links">
+                            {% for st in t.showtimes %}
+                                <a href="/book?movie={{ movie.slug }}&city={{ selected_city }}&theatre={{ t.name | urlencode }}&showtime={{ st | urlencode }}" class="showtime-btn">
+                                    {{ st }}
+                                </a>
+                            {% endfor %}
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+        </div>
+    </section>
+
+    {% if related_movies %}
+        <section class="section">
+            <div class="container">
+                <div class="section-head">
+                    <div>
+                        <span class="section-eyebrow">Recommended For You</span>
+                        <h2 class="section-title">Similar Movies</h2>
+                    </div>
+                    <a href="/movies" class="view-all-link">Browse All &rarr;</a>
+                </div>
+
+                <div class="movie-grid">
+                    {% for item in related_movies %}
+                        {{ movie_card(item, selected_city) }}
+                    {% endfor %}
+                </div>
+            </div>
+        </section>
+    {% endif %}
+{% endblock %}

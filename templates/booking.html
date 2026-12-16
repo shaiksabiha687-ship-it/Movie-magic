@@ -1,0 +1,721 @@
+{% extends "base.html" %}
+{% from "_macros.html" import poster_art %}
+
+{% block title %}Book Tickets — {{ movie.title }} | Movie Magic{% endblock %}
+
+{% block extra_css %}
+<style>
+    .booking-hero {
+        padding: 28px 0 22px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        background: radial-gradient(circle at 18% 0%, rgba(229, 9, 20, 0.16), transparent 55%);
+    }
+
+    .context-switcher {
+        margin-top: 18px;
+        padding: 18px 20px;
+        border-radius: 14px;
+        background-color: #101016;
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        display: grid;
+        grid-template-columns: 1.4fr 1.1fr auto;
+        gap: 14px;
+        align-items: end;
+    }
+
+    .booking-workspace {
+        padding: 30px 0 40px;
+        display: grid;
+        grid-template-columns: 1.65fr 0.95fr;
+        gap: 26px;
+        align-items: start;
+    }
+
+    .panel-card {
+        padding: 24px;
+        border-radius: 16px;
+        background-color: #101016;
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        margin-bottom: 22px;
+    }
+
+    .panel-step-head {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 18px;
+    }
+
+    .step-badge {
+        width: 28px;
+        height: 28px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, #F40A17 0%, #B20710 100%);
+        color: #FFFFFF;
+        font-size: 13px;
+        font-weight: 800;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+    }
+
+    .panel-title {
+        margin: 0;
+        font-size: 18px;
+        font-weight: 800;
+        color: #FFFFFF;
+    }
+
+    /* ---------------- Pure CSS Radio Selection Cards ---------------- */
+    .choice-input {
+        display: none;
+    }
+
+    .date-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 10px;
+        margin-bottom: 20px;
+    }
+
+    .theatre-grid {
+        display: grid;
+        gap: 12px;
+        margin-bottom: 20px;
+    }
+
+    .showtime-grid {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+
+    .choice-card {
+        display: block;
+        padding: 13px 16px;
+        border-radius: 10px;
+        background-color: #16161F;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        cursor: pointer;
+        transition: all 0.18s ease;
+    }
+
+    .choice-card:hover {
+        border-color: rgba(229, 9, 20, 0.55);
+    }
+
+    .choice-input:checked + .choice-card {
+        background: linear-gradient(145deg, rgba(229, 9, 20, 0.22), rgba(16, 16, 22, 0.96));
+        border-color: #E50914;
+        box-shadow: 0 0 0 1px rgba(229, 9, 20, 0.45), 0 8px 20px rgba(229, 9, 20, 0.16);
+    }
+
+    .choice-title {
+        display: block;
+        font-size: 14.5px;
+        font-weight: 700;
+        color: #FFFFFF;
+    }
+
+    .choice-sub {
+        display: block;
+        font-size: 12px;
+        color: #9A9AAC;
+        margin-top: 2px;
+    }
+
+    .time-pill {
+        padding: 10px 16px;
+        border-radius: 8px;
+        background-color: #16161F;
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        font-size: 13.5px;
+        font-weight: 700;
+        color: #E4E4EE;
+        cursor: pointer;
+        transition: all 0.18s ease;
+    }
+
+    .time-pill:hover {
+        border-color: #E50914;
+        color: #FFFFFF;
+    }
+
+    .choice-input:checked + .time-pill {
+        background-color: #E50914;
+        border-color: #FF3B47;
+        color: #FFFFFF;
+        box-shadow: 0 4px 16px rgba(229, 9, 20, 0.42);
+    }
+
+    /* ---------------- Interactive CSS Auditorium Seat Map ---------------- */
+    .screen-stage {
+        margin: 8px auto 28px;
+        max-width: 520px;
+        text-align: center;
+    }
+
+    .screen-curve {
+        height: 12px;
+        border-radius: 50% / 100% 100% 0 0;
+        background: linear-gradient(90deg, rgba(229, 9, 20, 0.25) 0%, #FF3B47 50%, rgba(229, 9, 20, 0.25) 100%);
+        box-shadow: 0 10px 30px rgba(229, 9, 20, 0.48);
+        margin-bottom: 8px;
+    }
+
+    .screen-label {
+        font-size: 11px;
+        font-weight: 800;
+        letter-spacing: 2.2px;
+        text-transform: uppercase;
+        color: #8E8EA0;
+    }
+
+    .seat-tier-block {
+        margin-bottom: 20px;
+    }
+
+    .tier-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding-bottom: 8px;
+        margin-bottom: 10px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+        font-size: 12px;
+        font-weight: 700;
+        color: #B4B4C4;
+    }
+
+    .tier-price {
+        color: #FF4D58;
+        font-weight: 800;
+    }
+
+    .seat-row {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        margin-bottom: 9px;
+    }
+
+    .row-letter {
+        width: 24px;
+        font-size: 12.5px;
+        font-weight: 800;
+        color: #8E8EA0;
+        text-align: center;
+        flex-shrink: 0;
+    }
+
+    .seat-aisle {
+        width: 22px;
+        flex-shrink: 0;
+    }
+
+    .seat-input {
+        display: none;
+    }
+
+    .seat-label {
+        width: 38px;
+        height: 36px;
+        border-radius: 8px 8px 5px 5px;
+        background-color: #171722;
+        border: 1px solid rgba(255, 255, 255, 0.22);
+        border-bottom: 3px solid rgba(255, 255, 255, 0.32);
+        color: #D9D9E6;
+        font-size: 11.5px;
+        font-weight: 700;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        user-select: none;
+        transition: all 0.16s ease;
+    }
+
+    .seat-label:hover {
+        border-color: #E50914;
+        color: #FFFFFF;
+        transform: translateY(-1px);
+    }
+
+    .seat-input:checked + .seat-label {
+        background: linear-gradient(135deg, #F40A17 0%, #B80710 100%);
+        border-color: #FF4D58;
+        border-bottom-color: #FFFFFF;
+        color: #FFFFFF;
+        box-shadow: 0 0 14px rgba(229, 9, 20, 0.55);
+    }
+
+    .seat-input:disabled + .seat-label {
+        background-color: #202029;
+        border-color: rgba(255, 255, 255, 0.06);
+        border-bottom-color: rgba(255, 255, 255, 0.08);
+        color: #555564;
+        cursor: not-allowed;
+        text-decoration: line-through;
+        transform: none;
+    }
+
+    .seat-legend {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 20px;
+        padding-top: 16px;
+        margin-top: 12px;
+        border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .legend-item {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 12.5px;
+        font-weight: 600;
+        color: #C4C4D2;
+    }
+
+    .legend-box {
+        width: 20px;
+        height: 20px;
+        border-radius: 5px;
+        display: inline-block;
+    }
+
+    .legend-available {
+        background-color: #171722;
+        border: 1px solid rgba(255, 255, 255, 0.28);
+    }
+
+    .legend-selected {
+        background: linear-gradient(135deg, #F40A17 0%, #B80710 100%);
+        border: 1px solid #FF4D58;
+        box-shadow: 0 0 10px rgba(229, 9, 20, 0.5);
+    }
+
+    .legend-occupied {
+        background-color: #202029;
+        border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    /* ---------------- Sticky Booking Summary Sidebar ---------------- */
+    .summary-card {
+        position: sticky;
+        top: 94px;
+        padding: 24px;
+        border-radius: 16px;
+        background: linear-gradient(180deg, #13131A 0%, #0C0C11 100%);
+        border: 1px solid rgba(229, 9, 20, 0.38);
+        box-shadow: 0 20px 48px rgba(0, 0, 0, 0.65);
+    }
+
+    .summary-movie-mini {
+        display: grid;
+        grid-template-columns: 78px 1fr;
+        gap: 14px;
+        align-items: center;
+        padding-bottom: 16px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        margin-bottom: 16px;
+    }
+
+    .mini-poster-wrap {
+        border-radius: 8px;
+        overflow: hidden;
+        border: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .mini-poster-wrap .poster-art {
+        padding: 6px;
+    }
+
+    .mini-poster-wrap .poster-top-bar,
+    .mini-poster-wrap .poster-center-art,
+    .mini-poster-wrap .poster-sub-lang,
+    .mini-poster-wrap .poster-cert {
+        display: none;
+    }
+
+    .mini-poster-wrap .poster-display-title {
+        font-size: 11px;
+    }
+
+    .summary-rows {
+        display: grid;
+        gap: 11px;
+        font-size: 13.5px;
+        margin-bottom: 18px;
+    }
+
+    .summary-line {
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+    }
+
+    .summary-line span:first-child {
+        color: #8E8EA0;
+    }
+
+    .summary-line strong {
+        color: #FFFFFF;
+        text-align: right;
+    }
+
+    .pricing-breakdown {
+        padding: 14px;
+        border-radius: 10px;
+        background-color: #09090D;
+        border: 1px solid rgba(255, 255, 255, 0.07);
+        margin-bottom: 18px;
+        font-size: 13px;
+    }
+
+    .pricing-breakdown h4 {
+        margin: 0 0 10px;
+        font-size: 12px;
+        text-transform: uppercase;
+        letter-spacing: 0.8px;
+        color: #FF4D58;
+    }
+
+    .price-tier-row {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 6px;
+        color: #C4C4D2;
+    }
+
+    .price-total-row {
+        display: flex;
+        justify-content: space-between;
+        padding-top: 10px;
+        margin-top: 8px;
+        border-top: 1px solid rgba(255, 255, 255, 0.08);
+        font-size: 15px;
+        font-weight: 800;
+        color: #FFFFFF;
+    }
+
+    .summary-note {
+        font-size: 12px;
+        color: #8E8EA0;
+        margin: 12px 0 0;
+        text-align: center;
+    }
+
+    @media (max-width: 980px) {
+        .booking-workspace {
+            grid-template-columns: 1fr;
+        }
+
+        .summary-card {
+            position: static;
+        }
+
+        .context-switcher {
+            grid-template-columns: 1fr;
+        }
+    }
+
+    @media (max-width: 540px) {
+        .date-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .seat-label {
+            width: 30px;
+            height: 30px;
+            font-size: 10px;
+        }
+
+        .seat-aisle {
+            width: 12px;
+        }
+
+        .seat-row {
+            gap: 5px;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+    <section class="booking-hero">
+        <div class="container">
+            <span class="section-eyebrow">Interactive Seat Booking</span>
+            <h1 class="section-title">Book Tickets for {{ movie.title }}</h1>
+            <p class="section-subtitle">Choose your Indian city, multiplex theatre, showtime, and click seats below to select.</p>
+
+            <!-- City & Movie Switcher (GET form) -->
+            <form action="/book" method="get" class="context-switcher">
+                <div>
+                    <label for="book-movie" class="field-label">Select Movie</label>
+                    <select id="book-movie" name="movie" class="select-control">
+                        {% for m in all_movies %}
+                            <option value="{{ m.slug }}" {% if m.slug == movie.slug %}selected{% endif %}>
+                                {{ m.title }} ({{ m.language }})
+                            </option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <div>
+                    <label for="book-city" class="field-label">Select Indian City</label>
+                    <select id="book-city" name="city" class="select-control">
+                        {% for group in city_groups %}
+                            <optgroup label="{{ group.region }}">
+                                {% for c in group.cities %}
+                                    <option value="{{ c }}" {% if c == city %}selected{% endif %}>{{ c }}</option>
+                                {% endfor %}
+                            </optgroup>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <div>
+                    <button type="submit" class="btn btn-secondary" style="height: 46px; width: 100%;">
+                        Load Theatres
+                    </button>
+                </div>
+            </form>
+        </div>
+    </section>
+
+    <section class="container">
+        <form action="/book" method="post" class="booking-workspace">
+            <input type="hidden" name="movie" value="{{ movie.slug }}">
+            <input type="hidden" name="city" value="{{ city }}">
+
+            <!-- LEFT COLUMN: Theatre, Showtime & Interactive Seat Map -->
+            <div>
+                <!-- Step 1: Date, Theatre & Showtime -->
+                <div class="panel-card">
+                    <div class="panel-step-head">
+                        <span class="step-badge">1</span>
+                        <h2 class="panel-title">Select Date, Theatre &amp; Showtime ({{ city }})</h2>
+                    </div>
+
+                    <span class="field-label">Show Date</span>
+                    <div class="date-grid">
+                        {% for d in booking_dates %}
+                            <div>
+                                <input type="radio" name="show_date" value="{{ d.value }}" id="date-{{ loop.index }}" class="choice-input" {% if loop.first %}checked{% endif %}>
+                                <label for="date-{{ loop.index }}" class="choice-card">
+                                    <span class="choice-title">{{ d.label }}</span>
+                                    <span class="choice-sub">2026</span>
+                                </label>
+                            </div>
+                        {% endfor %}
+                    </div>
+
+                    <span class="field-label">Multiplex Theatre</span>
+                    <div class="theatre-grid">
+                        {% for t in theatres %}
+                            <div>
+                                <input type="radio" name="theatre" value="{{ t.name }}" id="theatre-{{ loop.index }}" class="choice-input" {% if t.name == selected_theatre.name %}checked{% endif %}>
+                                <label for="theatre-{{ loop.index }}" class="choice-card">
+                                    <span class="choice-title">{{ t.name }}</span>
+                                    <span class="choice-sub">{{ t.area }}, {{ city }} &bull; {{ t.screen }}</span>
+                                </label>
+                            </div>
+                        {% endfor %}
+                    </div>
+
+                    <span class="field-label">Preferred Showtime</span>
+                    <div class="showtime-grid">
+                        {% for st in selected_theatre.showtimes %}
+                            <div>
+                                <input type="radio" name="showtime" value="{{ st }}" id="time-{{ loop.index }}" class="choice-input" {% if st == selected_showtime %}checked{% endif %}>
+                                <label for="time-{{ loop.index }}" class="time-pill">{{ st }}</label>
+                            </div>
+                        {% endfor %}
+                    </div>
+                </div>
+
+                <!-- Step 2: Interactive Seat Layout -->
+                <div class="panel-card">
+                    <div class="panel-step-head">
+                        <span class="step-badge">2</span>
+                        <h2 class="panel-title">Choose Your Seats</h2>
+                    </div>
+
+                    <div class="screen-stage">
+                        <div class="screen-curve"></div>
+                        <span class="screen-label">All Eyes This Way &bull; Cinema Screen</span>
+                    </div>
+
+                    <!-- VIP Tier -->
+                    <div class="seat-tier-block">
+                        <div class="tier-header">
+                            <span>VIP Recliner (Row A)</span>
+                            <span class="tier-price">&#8377;450 / seat</span>
+                        </div>
+                        {% for tier in seat_tiers if tier.row == 'A' %}
+                            <div class="seat-row">
+                                <span class="row-letter">{{ tier.row }}</span>
+                                {% for col in seat_columns %}
+                                    {% set seat_code = tier.row ~ col %}
+                                    {% if col == 5 %}<span class="seat-aisle"></span>{% endif %}
+                                    <input
+                                        type="checkbox"
+                                        name="seats"
+                                        value="{{ seat_code }}"
+                                        id="seat-{{ seat_code }}"
+                                        class="seat-input"
+                                        {% if seat_code in tier.occupied %}disabled{% endif %}
+                                        {% if seat_code in default_selected %}checked{% endif %}
+                                    >
+                                    <label for="seat-{{ seat_code }}" class="seat-label" title="{{ seat_code }} - {{ tier.tier }} (₹{{ tier.price }})">{{ seat_code }}</label>
+                                {% endfor %}
+                            </div>
+                        {% endfor %}
+                    </div>
+
+                    <!-- Executive Prime Tier -->
+                    <div class="seat-tier-block">
+                        <div class="tier-header">
+                            <span>Executive Prime (Rows B – D)</span>
+                            <span class="tier-price">&#8377;280 / seat</span>
+                        </div>
+                        {% for tier in seat_tiers if tier.row in ['B', 'C', 'D'] %}
+                            <div class="seat-row">
+                                <span class="row-letter">{{ tier.row }}</span>
+                                {% for col in seat_columns %}
+                                    {% set seat_code = tier.row ~ col %}
+                                    {% if col == 5 %}<span class="seat-aisle"></span>{% endif %}
+                                    <input
+                                        type="checkbox"
+                                        name="seats"
+                                        value="{{ seat_code }}"
+                                        id="seat-{{ seat_code }}"
+                                        class="seat-input"
+                                        {% if seat_code in tier.occupied %}disabled{% endif %}
+                                        {% if seat_code in default_selected %}checked{% endif %}
+                                    >
+                                    <label for="seat-{{ seat_code }}" class="seat-label" title="{{ seat_code }} - {{ tier.tier }} (₹{{ tier.price }})">{{ seat_code }}</label>
+                                {% endfor %}
+                            </div>
+                        {% endfor %}
+                    </div>
+
+                    <!-- Classic Tier -->
+                    <div class="seat-tier-block">
+                        <div class="tier-header">
+                            <span>Classic (Rows E – G)</span>
+                            <span class="tier-price">&#8377;180 / seat</span>
+                        </div>
+                        {% for tier in seat_tiers if tier.row in ['E', 'F', 'G'] %}
+                            <div class="seat-row">
+                                <span class="row-letter">{{ tier.row }}</span>
+                                {% for col in seat_columns %}
+                                    {% set seat_code = tier.row ~ col %}
+                                    {% if col == 5 %}<span class="seat-aisle"></span>{% endif %}
+                                    <input
+                                        type="checkbox"
+                                        name="seats"
+                                        value="{{ seat_code }}"
+                                        id="seat-{{ seat_code }}"
+                                        class="seat-input"
+                                        {% if seat_code in tier.occupied %}disabled{% endif %}
+                                        {% if seat_code in default_selected %}checked{% endif %}
+                                    >
+                                    <label for="seat-{{ seat_code }}" class="seat-label" title="{{ seat_code }} - {{ tier.tier }} (₹{{ tier.price }})">{{ seat_code }}</label>
+                                {% endfor %}
+                            </div>
+                        {% endfor %}
+                    </div>
+
+                    <!-- Seat Legend Indicators -->
+                    <div class="seat-legend" aria-label="Seat Status Legend">
+                        <div class="legend-item">
+                            <span class="legend-box legend-available"></span>
+                            <span>Available</span>
+                        </div>
+                        <div class="legend-item">
+                            <span class="legend-box legend-selected"></span>
+                            <span>Selected (Click to Toggle)</span>
+                        </div>
+                        <div class="legend-item">
+                            <span class="legend-box legend-occupied"></span>
+                            <span>Occupied</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- RIGHT COLUMN: Booking Summary & Checkout -->
+            <aside class="summary-card" aria-label="Booking Summary">
+                <div class="summary-movie-mini">
+                    <div class="mini-poster-wrap">
+                        {{ poster_art(movie) }}
+                    </div>
+                    <div>
+                        <h3 style="margin: 0 0 4px; font-size: 17px; color: #FFFFFF;">{{ movie.title }}</h3>
+                        <div style="font-size: 12.5px; color: #9E9EAE;">{{ movie.certificate }} &bull; {{ movie.language }}</div>
+                        <div style="font-size: 12.5px; color: #FF4D58; font-weight: 700; margin-top: 2px;">{{ movie.format }}</div>
+                    </div>
+                </div>
+
+                <div class="summary-rows">
+                    <div class="summary-line">
+                        <span>City</span>
+                        <strong>{{ city }}</strong>
+                    </div>
+                    <div class="summary-line">
+                        <span>Default Theatre</span>
+                        <strong>{{ selected_theatre.name }}</strong>
+                    </div>
+                    <div class="summary-line">
+                        <span>Screen Format</span>
+                        <strong>{{ selected_theatre.screen }}</strong>
+                    </div>
+                    <div class="summary-line">
+                        <span>Duration</span>
+                        <strong>{{ movie.duration }}</strong>
+                    </div>
+                    <div class="summary-line">
+                        <span>Pre-selected Seats</span>
+                        <strong>C5, C6 (Editable)</strong>
+                    </div>
+                </div>
+
+                <div class="pricing-breakdown">
+                    <h4>Ticket Price Guide</h4>
+                    <div class="price-tier-row">
+                        <span>VIP Recliner (Row A)</span>
+                        <strong>&#8377;450</strong>
+                    </div>
+                    <div class="price-tier-row">
+                        <span>Executive Prime (Rows B–D)</span>
+                        <strong>&#8377;280</strong>
+                    </div>
+                    <div class="price-tier-row">
+                        <span>Classic (Rows E–G)</span>
+                        <strong>&#8377;180</strong>
+                    </div>
+                    <div class="price-tier-row">
+                        <span>Convenience Fee</span>
+                        <strong>10%</strong>
+                    </div>
+                    <div class="price-total-row">
+                        <span>Sample (2 Executive)</span>
+                        <span style="color: #FF4D58;">&#8377;616</span>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn btn-primary" style="width: 100%; height: 48px; font-size: 15px;">
+                    Confirm &amp; Book Tickets
+                </button>
+                <p class="summary-note">
+                    Final price is calculated automatically from your checked seats on the next screen.
+                </p>
+            </aside>
+        </form>
+    </section>
+{% endblock %}

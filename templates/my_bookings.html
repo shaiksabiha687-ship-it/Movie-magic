@@ -1,0 +1,183 @@
+{% extends "base.html" %}
+{% from "_macros.html" import poster_art %}
+
+{% block title %}My Bookings — Movie Magic{% endblock %}
+
+{% block extra_css %}
+<style>
+    .bookings-header {
+        padding: 36px 0 24px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        background: radial-gradient(circle at 20% 0%, rgba(229, 9, 20, 0.14), transparent 55%);
+    }
+
+    .bookings-list {
+        display: grid;
+        gap: 18px;
+        margin-top: 28px;
+    }
+
+    .booking-item {
+        display: grid;
+        grid-template-columns: 120px 1fr auto;
+        gap: 22px;
+        align-items: center;
+        padding: 20px;
+        border-radius: 14px;
+        background-color: #101016;
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        transition: border-color 0.2s ease;
+    }
+
+    .booking-item:hover {
+        border-color: rgba(229, 9, 20, 0.48);
+    }
+
+    .booking-poster-thumb {
+        border-radius: 10px;
+        overflow: hidden;
+        border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .booking-poster-thumb .poster-art {
+        padding: 8px;
+    }
+
+    .booking-poster-thumb .poster-top-bar,
+    .booking-poster-thumb .poster-center-art,
+    .booking-poster-thumb .poster-sub-lang {
+        display: none;
+    }
+
+    .booking-poster-thumb .poster-display-title {
+        font-size: 13px;
+    }
+
+    .status-badge {
+        display: inline-block;
+        padding: 4px 10px;
+        border-radius: 999px;
+        font-size: 11px;
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 0.7px;
+        margin-bottom: 8px;
+    }
+
+    .status-confirmed {
+        background-color: rgba(16, 185, 129, 0.14);
+        border: 1px solid rgba(16, 185, 129, 0.42);
+        color: #6EE7B7;
+    }
+
+    .status-completed {
+        background-color: rgba(255, 255, 255, 0.08);
+        border: 1px solid rgba(255, 255, 255, 0.18);
+        color: #C4C4D4;
+    }
+
+    .booking-title {
+        margin: 0 0 6px;
+        font-size: 20px;
+        font-weight: 800;
+        color: #FFFFFF;
+    }
+
+    .booking-meta-grid {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 14px 22px;
+        font-size: 13.5px;
+        color: #A4A4B6;
+        margin-top: 8px;
+    }
+
+    .booking-meta-grid strong {
+        color: #FFFFFF;
+    }
+
+    .booking-right {
+        text-align: right;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-end;
+        gap: 10px;
+    }
+
+    .booking-total {
+        font-size: 22px;
+        font-weight: 900;
+        color: #FFFFFF;
+    }
+
+    @media (max-width: 780px) {
+        .booking-item {
+            grid-template-columns: 1fr;
+        }
+
+        .booking-poster-thumb {
+            max-width: 130px;
+        }
+
+        .booking-right {
+            text-align: left;
+            align-items: flex-start;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+    <section class="bookings-header">
+        <div class="container">
+            <div class="section-head" style="margin-bottom: 0;">
+                <div>
+                    <span class="section-eyebrow">Your Ticket Wallet</span>
+                    <h1 class="section-title">My Bookings</h1>
+                    <p class="section-subtitle">Access your confirmed digital movie passes, seat numbers, and booking history.</p>
+                </div>
+                <a href="/book" class="btn btn-primary">+ Book New Tickets</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="container">
+        <div class="bookings-list">
+            {% for b in bookings %}
+                {% set m = movies_by_slug.get(b.movie_slug) %}
+                <article class="booking-item">
+                    <div class="booking-poster-thumb">
+                        {% if m %}
+                            {{ poster_art(m) }}
+                        {% endif %}
+                    </div>
+
+                    <div>
+                        <span class="status-badge {% if b.status == 'Confirmed' %}status-confirmed{% else %}status-completed{% endif %}">
+                            {{ b.status }} &bull; {{ b.booking_id }}
+                        </span>
+                        <h2 class="booking-title">{{ b.movie_title }}</h2>
+                        <div style="font-size: 13px; color: #FF4D58; font-weight: 700;">{{ b.format }} &bull; {{ b.screen }}</div>
+
+                        <div class="booking-meta-grid">
+                            <span>Theatre: <strong>{{ b.theatre }}, {{ b.city }}</strong></span>
+                            <span>Show: <strong>{{ b.show_date }} at {{ b.showtime }}</strong></span>
+                            <span>Seats: <strong>{{ b.seats | join(', ') }}</strong></span>
+                        </div>
+                    </div>
+
+                    <div class="booking-right">
+                        <div>
+                            <span style="display: block; font-size: 11px; color: #8E8EA0; text-transform: uppercase; letter-spacing: 0.8px;">Total Paid</span>
+                            <span class="booking-total">&#8377;{{ b.total_paid }}</span>
+                        </div>
+                        <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+                            <a href="/booking-confirmation?booking_id={{ b.booking_id }}" class="btn btn-primary btn-sm">View M-Ticket</a>
+                            <a href="/movie/{{ b.movie_slug }}" class="btn btn-secondary btn-sm">Movie Info</a>
+                        </div>
+                    </div>
+                </article>
+            {% endfor %}
+        </div>
+    </section>
+{% endblock %}
